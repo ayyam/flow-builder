@@ -149,7 +149,7 @@ export function Canvas({ errors, onAddNode }: CanvasProps) {
         onPaneClick={onPaneClick}
         nodeTypes={NODE_TYPES_MAP}
         fitView
-        fitViewOptions={{ padding: 0.15 }}
+        fitViewOptions={{ padding: 0.35 }}
         minZoom={0.2}
         maxZoom={2}
         proOptions={{ hideAttribution: true }}

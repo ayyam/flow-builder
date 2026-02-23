@@ -36,15 +36,15 @@ const FlowNodeComponent = memo(({ data }: NodeProps<FlowNodeData>) => {
           ? `linear-gradient(135deg, ${color}22, ${color}11)`
           : "rgba(15,15,20,0.95)",
         border: `1.5px solid ${data.isSelected ? color : data.hasErrors ? "#ef4444" : "#2a2a35"}`,
-        borderRadius: 12,
-        minWidth: 180,
-        maxWidth: 220,
+        borderRadius: 9,
+        width: "clamp(96px, 14vw, 130px)",
+        maxWidth: "60vw",
         cursor: "pointer",
         boxShadow: data.isSelected
           ? `0 0 0 2px ${color}44, 0 8px 32px ${color}22`
           : data.hasErrors
-          ? "0 0 0 2px #ef444422"
-          : "0 4px 20px rgba(0,0,0,0.4)",
+            ? "0 0 0 2px #ef444422"
+            : "0 4px 20px rgba(0,0,0,0.4)",
         transition: "all 0.15s ease",
         fontFamily: "'DM Mono', monospace",
         position: "relative",
@@ -88,28 +88,51 @@ const FlowNodeComponent = memo(({ data }: NodeProps<FlowNodeData>) => {
         </div>
       )}
 
-      <div style={{ padding: "12px 14px 10px" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
+      <div style={{ padding: "8px 10px 7px" }}>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 5,
+            marginBottom: 4,
+          }}
+        >
           <span
             style={{
               background: `${color}22`,
               border: `1px solid ${color}55`,
               borderRadius: 6,
-              width: 28,
-              height: 28,
+              width: 20,
+              height: 20,
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              fontSize: 13,
+              fontSize: 11,
             }}
           >
             {icon}
           </span>
           <div>
-            <div style={{ fontSize: 11, color, textTransform: "uppercase", letterSpacing: "0.06em", fontWeight: 600, lineHeight: 1 }}>
+            <div
+              style={{
+                fontSize: 9,
+                color,
+                textTransform: "uppercase",
+                letterSpacing: "0.06em",
+                fontWeight: 600,
+                lineHeight: 1,
+              }}
+            >
               {data.type}
             </div>
-            <div style={{ fontSize: 13, color: "#e8e8f0", fontWeight: 500, marginTop: 1 }}>
+            <div
+              style={{
+                fontSize: 11,
+                color: "#e8e8f0",
+                fontWeight: 500,
+                marginTop: 1,
+              }}
+            >
               {data.name || "Unnamed"}
             </div>
           </div>
@@ -117,12 +140,12 @@ const FlowNodeComponent = memo(({ data }: NodeProps<FlowNodeData>) => {
         {data.description && (
           <div
             style={{
-              fontSize: 11,
+              fontSize: 9,
               color: "#666880",
               lineHeight: 1.5,
               borderTop: "1px solid #1e1e28",
-              paddingTop: 8,
-              marginTop: 6,
+              paddingTop: 5,
+              marginTop: 4,
               overflow: "hidden",
               textOverflow: "ellipsis",
               whiteSpace: "nowrap",
@@ -132,18 +155,20 @@ const FlowNodeComponent = memo(({ data }: NodeProps<FlowNodeData>) => {
           </div>
         )}
         {data.edges.length > 0 && (
-          <div style={{ marginTop: 8, display: "flex", flexWrap: "wrap", gap: 4 }}>
+          <div
+            style={{ marginTop: 5, display: "flex", flexWrap: "wrap", gap: 3 }}
+          >
             {data.edges.map((edge) => (
               <span
                 key={edge.id}
                 style={{
-                  fontSize: 9,
+                  fontSize: 7,
                   background: "#1a1a24",
                   border: "1px solid #2a2a38",
                   borderRadius: 4,
-                  padding: "2px 6px",
+                  padding: "1px 4px",
                   color: "#888aaa",
-                  maxWidth: 90,
+                  maxWidth: 70,
                   overflow: "hidden",
                   textOverflow: "ellipsis",
                   whiteSpace: "nowrap",
@@ -159,12 +184,22 @@ const FlowNodeComponent = memo(({ data }: NodeProps<FlowNodeData>) => {
       <Handle
         type="target"
         position={Position.Left}
-        style={{ background: color, border: `2px solid #0d0d14`, width: 10, height: 10 }}
+        style={{
+          background: color,
+          border: `2px solid #0d0d14`,
+          width: 10,
+          height: 10,
+        }}
       />
       <Handle
         type="source"
         position={Position.Right}
-        style={{ background: color, border: `2px solid #0d0d14`, width: 10, height: 10 }}
+        style={{
+          background: color,
+          border: `2px solid #0d0d14`,
+          width: 10,
+          height: 10,
+        }}
       />
     </div>
   );
